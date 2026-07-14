@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1 class="app-title">Stopwatch</h1>
+      <p class="app-subtitle">Track time with precision laps</p>
+    </header>
+
+    <!-- Digital time display: hours, minutes, seconds, milliseconds -->
+    <section class="display-section" aria-live="polite" aria-atomic="true">
+      <div class="time-display" id="timeDisplay">
+        <span class="time-segment" id="hours">00</span>
+        <span class="time-colon">:</span>
+        <span class="time-segment" id="minutes">00</span>
+        <span class="time-colon">:</span>
+        <span class="time-segment" id="seconds">00</span>
+        <span class="time-colon ms-colon">:</span>
+        <span class="time-segment time-ms" id="milliseconds">000</span>
+      </div>
+    </section>
+
+    <!-- Control buttons -->
+    <section class="controls" aria-label="Stopwatch controls">
+      <button class="btn btn-start" id="startBtn" type="button">
+        <span class="btn-icon" aria-hidden="true">▶</span>
+        <span class="btn-label">Start</span>
+      </button>
+      <button class="btn btn-pause" id="pauseBtn" type="button" disabled>
+        <span class="btn-icon" aria-hidden="true">⏸</span>
+        <span class="btn-label">Pause</span>
+      </button>
+      <button class="btn btn-lap" id="lapBtn" type="button" disabled>
+        <span class="btn-icon" aria-hidden="true">⏱</span>
+        <span class="btn-label">Lap</span>
+      </button>
+      <button class="btn btn-reset" id="resetBtn" type="button">
+        <span class="btn-icon" aria-hidden="true">↺</span>
+        <span class="btn-label">Reset</span>
+      </button>
+    </section>
+
+    <!-- Scrollable list of recorded lap times -->
+    <section class="laps-section" aria-label="Lap times">
+      <div class="laps-header">
+        <h2 class="laps-title">Lap Times</h2>
+        <span class="laps-count" id="lapsCount">0 laps</span>
+      </div>
+      <ul class="laps-list" id="lapsList">
+        <li class="laps-empty" id="lapsEmpty">No laps recorded yet. Press Lap while the timer is running.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
